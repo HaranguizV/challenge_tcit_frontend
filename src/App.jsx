@@ -14,7 +14,7 @@ export default function App() {
 
   const delPost = (id) => dispatch(deletePost(id));
 
-  async function enviar(e) {
+  async function sendPost(e) {
     e.preventDefault();
     const resultado = await dispatch(createPost({ name, description }));
     if (createPost.fulfilled.match(resultado)) {
@@ -69,7 +69,7 @@ export default function App() {
         </tbody>
       </table>
 
-      <form onSubmit={enviar}>
+      <form onSubmit={sendPost}>
         <label>
           Nombre
           <input value={name} onChange={(e) => setName(e.target.value)} required />
